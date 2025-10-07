@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weather Forecast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Weather Forecast</h1>
+        <form method="get" action="/">
+          <input type="text" name="city" placeholder="Enter city (e.g., London)" value="{{ city }}" required>
+          <button type="submit">Search</button>
+        </form>
+      </header>
+
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% endif %}
+
+      {% if current %}
+        <section class="current">
+          <div class="summary">
+            <div class="city">{{ current.city }}, {{ current.country }}</div>
+            <div class="temp">{{ current.temperature }}°C</div>
+            <div class="desc">
+              <img alt="icon" src="{{ current.icon_url }}">
+              <span>{{ current.description }}</span>
+            </div>
+          </div>
+          <ul class="details">
+            <li><strong>Feels like:</strong> {{ current.feels_like }}°C</li>
+            <li><strong>Humidity:</strong> {{ current.humidity }}%</li>
+            <li><strong>Wind:</strong> {{ current.wind_speed }} m/s</li>
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if forecast %}
+        <section class="forecast">
+          <h2>5-Day Forecast</h2>
+          <div class="cards">
+            {% for day in forecast %}
+              <div class="card">
+                <div class="weekday">{{ day.weekday }}</div>
+                <img alt="icon" src="{{ day.icon_url }}">
+                <div class="range">
+                  <span class="max">{{ day.max }}°</span>
+                  <span class="min">{{ day.min }}°</span>
+                </div>
+                <div class="desc">{{ day.description }}</div>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      <footer>
+        <small>Data by {{ 'WeatherAPI.com' if provider == 'weatherapi' else 'OpenWeatherMap' }}</small>
+      </footer>
+    </div>
+  </body>
+  </html>
+
+
